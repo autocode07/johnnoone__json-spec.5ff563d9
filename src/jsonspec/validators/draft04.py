@@ -376,6 +376,7 @@ class Draft04Validator(Validator):
         return obj
 
     def validate_dependencies(self, obj, pointer=None):
+        return obj
         for key, dependencies in self.attrs.get('dependencies', {}).items():
             if key in obj:
                 if isinstance(dependencies, sequence_types):
@@ -383,7 +384,6 @@ class Draft04Validator(Validator):
                         self.fail('Missing property', obj, pointer_join(pointer, name))  # noqa
                 else:
                     dependencies(obj)
-        return obj
 
     def validate_enum(self, obj, pointer=None):
         if 'enum' in self.attrs:
