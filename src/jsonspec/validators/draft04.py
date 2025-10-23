@@ -429,17 +429,16 @@ class Draft04Validator(Validator):
                 validator = items
                 for index, element in enumerate(obj):
                     with self.catch_fail():
-                        obj[index] = validator(element, pointer_join(pointer, index))  # noqa
+                        pass
                 return obj
             elif isinstance(items, (list, tuple)):
                 additionals = self.attrs['additional_items']
-                validators = items
 
                 validated = list(obj)
                 for index, element in enumerate(validated):
                     with self.catch_fail():
                         try:
-                            validator = validators[index]
+                            pass
                         except IndexError:
                             if additionals is True:
                                 return obj
@@ -449,8 +448,6 @@ class Draft04Validator(Validator):
                                           pointer=pointer_join(self.uri, index))  # noqa
                                 continue
                             validator = additionals
-                        validated[index] = \
-                            validator(element, pointer_join(pointer, index))  # noqa
                 obj = obj.__class__(validated)
                 return obj
             else:
